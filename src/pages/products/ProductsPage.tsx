@@ -96,7 +96,7 @@ export function ProductsPage() {
                     <FormMessage />
                   </FormItem>
                 )} />
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <FormField control={form.control} name="sku" render={({ field }) => (
                     <FormItem>
                       <FormLabel>SKU Code *</FormLabel>
@@ -123,7 +123,7 @@ export function ProductsPage() {
                     <FormMessage />
                   </FormItem>
                 )} />
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <FormField control={form.control} name="uom_code" render={({ field }) => (
                     <FormItem>
                       <FormLabel>Unit of Measure *</FormLabel>
@@ -146,7 +146,7 @@ export function ProductsPage() {
                     </FormItem>
                   )} />
                 </div>
-                <div className="grid grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <FormField control={form.control} name="valuation_method" render={({ field }) => (
                     <FormItem>
                       <FormLabel>Valuation *</FormLabel>

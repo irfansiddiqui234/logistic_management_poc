@@ -148,7 +148,7 @@ export function WarehousesPage() {
                   <FormField control={form.control} name="address" render={({ field }) => (
                     <FormItem><FormLabel>Address *</FormLabel><FormControl><Input placeholder="National Highway 3, Bhiwandi, Maharashtra" {...field} /></FormControl><FormMessage /></FormItem>
                   )} />
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <FormField control={form.control} name="warehouse_type" render={({ field }) => (
                       <FormItem><FormLabel>Type *</FormLabel><Select onValueChange={field.onChange} value={field.value}><FormControl><SelectTrigger className="w-full"><SelectValue /></SelectTrigger></FormControl><SelectContent><SelectItem value="GENERAL">General</SelectItem><SelectItem value="BONDED">Bonded</SelectItem><SelectItem value="COLD">Cold Storage</SelectItem></SelectContent></Select><FormMessage /></FormItem>
                     )} />

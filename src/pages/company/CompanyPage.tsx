@@ -121,7 +121,7 @@ export function CompanyPage() {
                     <FormMessage />
                   </FormItem>
                 )} />
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <FormField control={form.control} name="tax_id" render={({ field }) => (
                     <FormItem>
                       <FormLabel>Tax / EIN ID *</FormLabel>
@@ -144,7 +144,7 @@ export function CompanyPage() {
                     </FormItem>
                   )} />
                 </div>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <FormField control={form.control} name="fiscal_year_start" render={({ field }) => (
                     <FormItem>
                       <FormLabel>Fiscal Year Start *</FormLabel>

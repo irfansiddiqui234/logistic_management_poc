@@ -129,7 +129,7 @@ export function BookingsPage() {
             </DialogHeader>
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 pt-2">
-                <div className="grid grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <FormField control={form.control} name="company_id" render={({ field }) => (
                     <FormItem>
                       <FormLabel>Company *</FormLabel>
@@ -154,7 +154,7 @@ export function BookingsPage() {
                     <FormItem><FormLabel>Booking No. *</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
                   )} />
                 </div>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <FormField control={form.control} name="quotation_id" render={({ field }) => (
                     <FormItem>
                       <FormLabel>Source Quotation</FormLabel>
@@ -185,7 +185,7 @@ export function BookingsPage() {
                     </FormItem>
                   )} />
                 </div>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <FormField control={form.control} name="shipper_id" render={({ field }) => (
                     <FormItem>
                       <FormLabel>Shipper *</FormLabel>
@@ -207,7 +207,7 @@ export function BookingsPage() {
                     </FormItem>
                   )} />
                 </div>
-                <div className="grid grid-cols-4 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
                   <FormField control={form.control} name="service_type" render={({ field }) => (
                     <FormItem>
                       <FormLabel>Service *</FormLabel>
@@ -235,7 +235,7 @@ export function BookingsPage() {
                     <FormItem><FormLabel>ETA</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem>
                   )} />
                 </div>
-                <div className="grid grid-cols-4 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
                   <FormField control={form.control} name="booked_by" render={({ field }) => (
                     <FormItem>
                       <FormLabel>Booked By *</FormLabel>

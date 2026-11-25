@@ -10,7 +10,66 @@ import { BarChart3, Download, TrendingUp, Ship, DollarSign, Users } from 'lucide
 import { toast } from 'sonner'
 
 export function AnalyticsPage() {
-  const { companies, customers, inquiries, quotations, bookings, shipments, invoices } = useAppStore()
+  const { companies, branches, users, customers, inquiries, quotations, bookings, shipments, invoices } = useAppStore()
+
+  const companyName = (id?: string) => companies.find((c) => c.id === id)?.name ?? id ?? ''
+  const branchName = (id?: string) => branches.find((b) => b.id === id)?.name ?? id ?? ''
+  const customerName = (id?: string) => customers.find((c) => c.id === id)?.name ?? id ?? ''
+  const userName = (id?: string) => users.find((u) => u.id === id)?.full_name ?? id ?? ''
+  const bookingNo = (id?: string) => bookings.find((b) => b.id === id)?.doc_no ?? id ?? ''
+  const shipmentNo = (id?: string) => shipments.find((s) => s.id === id)?.doc_no ?? id ?? ''
+  const quotationNo = (id?: string) => quotations.find((q) => q.id === id)?.doc_no ?? id ?? ''
+
+  const shipmentExportRows = shipments.map((s) => ({
+    'Shipment No': s.doc_no,
+    Company: companyName(s.company_id),
+    Branch: branchName(s.branch_id),
+    'Booking No': bookingNo(s.booking_id),
+    Mode: s.mode.toUpperCase(),
+    'Master B/L': s.master_bl_no ?? '',
+    'House B/L': s.house_bl_no ?? '',
+    'AWB No': s.awb_no ?? '',
+    'Current Location': s.current_location ?? '',
+    Status: s.status,
+    'Revised ETA': s.eta_revised ?? '',
+    'Created At': s.created_at,
+  }))
+
+  const invoiceExportRows = invoices.map((inv) => ({
+    'Invoice No': inv.doc_no,
+    Company: companyName(inv.company_id),
+    Branch: branchName(inv.branch_id),
+    Customer: customerName(inv.customer_id),
+    'Booking No': bookingNo(inv.booking_id),
+    'Shipment No': shipmentNo(inv.shipment_id),
+    'Invoice Date': inv.invoice_date,
+    'Due Date': inv.due_date,
+    Currency: inv.currency,
+    Subtotal: inv.subtotal,
+    Tax: inv.tax_total,
+    Total: inv.total,
+    'Balance Due': inv.balance_due,
+    Status: inv.status,
+    'Created At': inv.created_at,
+  }))
+
+  const bookingExportRows = bookings.map((b) => ({
+    'Booking No': b.doc_no,
+    Company: companyName(b.company_id),
+    Branch: branchName(b.branch_id),
+    'Quotation No': quotationNo(b.quotation_id),
+    Customer: customerName(b.customer_id),
+    Shipper: customerName(b.shipper_id),
+    Consignee: customerName(b.consignee_id),
+    'Service Type': b.service_type,
+    Incoterm: b.incoterm,
+    ETD: b.etd ?? '',
+    ETA: b.eta ?? '',
+    'Booked By': userName(b.booked_by),
+    Currency: b.currency,
+    'Total Value': b.total_value,
+    Status: b.status,
+  }))
 
   function exportCsv(name: string, rows: Record<string, unknown>[]) {
     if (rows.length === 0) {
@@ -44,10 +103,10 @@ export function AnalyticsPage() {
           <p className="text-sm text-muted-foreground mt-0.5">Live operational KPIs, commercial conversion funnel, and CSV report exports</p>
         </div>
         <div className="flex gap-2">
-          <Button size="sm" variant="outline" onClick={() => exportCsv('shipments_report', shipments as unknown as Record<string, unknown>[])}>
+          <Button size="sm" variant="outline" onClick={() => exportCsv('shipments_report', shipmentExportRows)}>
             <Download className="h-4 w-4 mr-1.5" /> Export Shipments CSV
           </Button>
-          <Button size="sm" className="bg-blue-600 hover:bg-blue-700 text-white" onClick={() => exportCsv('invoices_report', invoices as unknown as Record<string, unknown>[])}>
+          <Button size="sm" className="bg-blue-600 hover:bg-blue-700 text-white" onClick={() => exportCsv('invoices_report', invoiceExportRows)}>
             <Download className="h-4 w-4 mr-1.5" /> Export Finance CSV
           </Button>
         </div>
@@ -94,7 +153,7 @@ export function AnalyticsPage() {
                     <TableCell><Badge variant="outline" className="text-xs">{r.module}</Badge></TableCell>
                     <TableCell className="text-xs text-slate-600">{r.visibility}</TableCell>
                     <TableCell className="text-right">
-                      <Button size="xs" variant="outline" onClick={() => exportCsv(r.name, bookings as unknown as Record<string, unknown>[])}>
+                      <Button size="xs" variant="outline" onClick={() => exportCsv(r.name, bookingExportRows)}>
                         <Download className="h-3.5 w-3.5 mr-1" /> CSV
                       </Button>
                     </TableCell>

@@ -100,7 +100,7 @@ export function DocumentsPage() {
               </DialogHeader>
               <Form {...docForm}>
                 <form onSubmit={docForm.handleSubmit(onDocSubmit)} className="space-y-4 pt-2">
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <FormField control={docForm.control} name="company_id" render={({ field }) => (
                       <FormItem>
                         <FormLabel>Company *</FormLabel>
@@ -125,7 +125,7 @@ export function DocumentsPage() {
                   <FormField control={docForm.control} name="file_name" render={({ field }) => (
                     <FormItem><FormLabel>File Name *</FormLabel><FormControl><Input placeholder="HBL_APEX_BOM_DXB_0422.pdf" {...field} /></FormControl><FormMessage /></FormItem>
                   )} />
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <FormField control={docForm.control} name="entity_type" render={({ field }) => (
                       <FormItem>
                         <FormLabel>Link To Module *</FormLabel>
@@ -192,7 +192,7 @@ export function DocumentsPage() {
                       <FormMessage />
                     </FormItem>
                   )} />
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <FormField control={customsForm.control} name="declaration_no" render={({ field }) => (
                       <FormItem><FormLabel>Declaration No. *</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
                     )} />

@@ -96,7 +96,7 @@ export function CustomersPage() {
               <DialogHeader><DialogTitle>Create Sales Lead</DialogTitle><DialogDescription>Capture inbound or outbound prospect</DialogDescription></DialogHeader>
               <Form {...leadForm}>
                 <form onSubmit={leadForm.handleSubmit((d) => { addLead({ ...d, created_by: 'usr-001' }); toast.success('Lead added'); setLeadOpen(false); leadForm.reset() })} className="space-y-4 pt-2">
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <FormField control={leadForm.control} name="company_id" render={({ field }) => (
                       <FormItem><FormLabel>Company *</FormLabel><Select onValueChange={field.onChange} value={field.value}><FormControl><SelectTrigger className="w-full"><SelectValue /></SelectTrigger></FormControl><SelectContent>{companies.map((c) => <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>)}</SelectContent></Select><FormMessage /></FormItem>
                     )} />
@@ -107,7 +107,7 @@ export function CustomersPage() {
                   <FormField control={leadForm.control} name="company_name" render={({ field }) => (
                     <FormItem><FormLabel>Prospect Company *</FormLabel><FormControl><Input placeholder="Mahindra Heavy Engineering" {...field} /></FormControl><FormMessage /></FormItem>
                   )} />
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <FormField control={leadForm.control} name="contact_name" render={({ field }) => (
                       <FormItem><FormLabel>Contact Name</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
                     )} />
@@ -115,7 +115,7 @@ export function CustomersPage() {
                       <FormItem><FormLabel>Email</FormLabel><FormControl><Input type="email" {...field} /></FormControl><FormMessage /></FormItem>
                     )} />
                   </div>
-                  <div className="grid grid-cols-3 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <FormField control={leadForm.control} name="source" render={({ field }) => (
                       <FormItem><FormLabel>Source *</FormLabel><Select onValueChange={field.onChange} value={field.value}><FormControl><SelectTrigger className="w-full"><SelectValue /></SelectTrigger></FormControl><SelectContent>{['REFERRAL', 'WEB', 'EVENT', 'COLD_OUTREACH', 'PARTNER'].map((s) => <SelectItem key={s} value={s}>{s}</SelectItem>)}</SelectContent></Select><FormMessage /></FormItem>
                     )} />
@@ -146,7 +146,7 @@ export function CustomersPage() {
                   <FormField control={oppForm.control} name="title" render={({ field }) => (
                     <FormItem><FormLabel>Deal Title *</FormLabel><FormControl><Input placeholder="Annual Ocean Freight Contract" {...field} /></FormControl><FormMessage /></FormItem>
                   )} />
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <FormField control={oppForm.control} name="customer_id" render={({ field }) => (
                       <FormItem><FormLabel>Customer *</FormLabel><Select onValueChange={field.onChange} value={field.value}><FormControl><SelectTrigger className="w-full"><SelectValue /></SelectTrigger></FormControl><SelectContent>{customers.map((c) => <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>)}</SelectContent></Select><FormMessage /></FormItem>
                     )} />
@@ -154,7 +154,7 @@ export function CustomersPage() {
                       <FormItem><FormLabel>Sales Stage *</FormLabel><Select onValueChange={field.onChange} value={field.value}><FormControl><SelectTrigger className="w-full"><SelectValue /></SelectTrigger></FormControl><SelectContent>{defaultSalesStages.map((s) => <SelectItem key={s.id} value={s.id}>{s.name}</SelectItem>)}</SelectContent></Select><FormMessage /></FormItem>
                     )} />
                   </div>
-                  <div className="grid grid-cols-3 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <FormField control={oppForm.control} name="expected_value" render={({ field }) => (
                       <FormItem><FormLabel>Value *</FormLabel><FormControl><Input type="number" value={field.value} onChange={(e) => field.onChange(Number(e.target.value || 0))} /></FormControl><FormMessage /></FormItem>
                     )} />
@@ -188,7 +188,7 @@ export function CustomersPage() {
                   <FormField control={form.control} name="company_id" render={({ field }) => (
                     <FormItem><FormLabel>Company *</FormLabel><Select onValueChange={(v) => { field.onChange(v); form.setValue('owner_user_id', '') }} value={field.value}><FormControl><SelectTrigger className="w-full"><SelectValue placeholder="Select company" /></SelectTrigger></FormControl><SelectContent>{companies.map((c) => <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>)}</SelectContent></Select><FormMessage /></FormItem>
                   )} />
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <FormField control={form.control} name="name" render={({ field }) => (
                       <FormItem><FormLabel>Customer Name *</FormLabel><FormControl><Input placeholder="Tata Steel International Ltd." {...field} /></FormControl><FormMessage /></FormItem>
                     )} />
@@ -199,7 +199,7 @@ export function CustomersPage() {
                   <FormField control={form.control} name="tax_id" render={({ field }) => (
                     <FormItem><FormLabel>Tax ID / GST</FormLabel><FormControl><Input placeholder="27AABCT3518Q1ZV" {...field} /></FormControl><FormMessage /></FormItem>
                   )} />
-                  <div className="grid grid-cols-3 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <FormField control={form.control} name="credit_limit" render={({ field }) => (
                       <FormItem><FormLabel>Credit Limit *</FormLabel><FormControl><Input type="number" step="1000" value={field.value} onChange={(e) => field.onChange(e.target.value === '' ? 0 : Number(e.target.value))} /></FormControl><FormMessage /></FormItem>
                     )} />

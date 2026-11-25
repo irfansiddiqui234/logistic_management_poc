@@ -149,7 +149,7 @@ export function FinancePage() {
                   <FormField control={payForm.control} name="invoice_id" render={({ field }) => (
                     <FormItem><FormLabel>Apply To Invoice</FormLabel><Select onValueChange={field.onChange} value={field.value ?? ''}><FormControl><SelectTrigger className="w-full"><SelectValue placeholder="Optional" /></SelectTrigger></FormControl><SelectContent>{invoices.map((i) => <SelectItem key={i.id} value={i.id}>{i.doc_no} (Due: {i.currency} {i.balance_due.toLocaleString()})</SelectItem>)}</SelectContent></Select><FormMessage /></FormItem>
                   )} />
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <FormField control={payForm.control} name="amount" render={({ field }) => (
                       <FormItem><FormLabel>Amount *</FormLabel><FormControl><Input type="number" step="0.01" value={field.value} onChange={(e) => field.onChange(Number(e.target.value || 0))} /></FormControl><FormMessage /></FormItem>
                     )} />
@@ -207,7 +207,7 @@ export function FinancePage() {
               <DialogHeader><DialogTitle>{editTarget ? 'Edit Invoice' : 'Create New Invoice'}</DialogTitle><DialogDescription>Link to customer, booking, and shipment</DialogDescription></DialogHeader>
               <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 pt-2">
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <FormField control={form.control} name="company_id" render={({ field }) => (
                       <FormItem><FormLabel>Company *</FormLabel><Select onValueChange={(v) => { field.onChange(v); form.setValue('branch_id', ''); form.setValue('customer_id', ''); form.setValue('shipment_id', '') }} value={field.value}><FormControl><SelectTrigger className="w-full"><SelectValue placeholder="Select" /></SelectTrigger></FormControl><SelectContent>{companies.map((c) => <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>)}</SelectContent></Select><FormMessage /></FormItem>
                     )} />
@@ -221,7 +221,7 @@ export function FinancePage() {
                   <FormField control={form.control} name="customer_id" render={({ field }) => (
                     <FormItem><FormLabel>Customer *</FormLabel><Select onValueChange={field.onChange} value={field.value}><FormControl><SelectTrigger className="w-full"><SelectValue placeholder="Select customer" /></SelectTrigger></FormControl><SelectContent>{filteredCustomers.map((c) => <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>)}</SelectContent></Select><FormMessage /></FormItem>
                   )} />
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <FormField control={form.control} name="booking_id" render={({ field }) => (
                       <FormItem><FormLabel>Linked Booking</FormLabel><Select onValueChange={field.onChange} value={field.value ?? ''}><FormControl><SelectTrigger className="w-full"><SelectValue placeholder="Optional" /></SelectTrigger></FormControl><SelectContent>{filteredBookings.map((b) => <SelectItem key={b.id} value={b.id}>{b.doc_no}</SelectItem>)}</SelectContent></Select><FormMessage /></FormItem>
                     )} />
@@ -229,7 +229,7 @@ export function FinancePage() {
                       <FormItem><FormLabel>Linked Shipment</FormLabel><Select onValueChange={field.onChange} value={field.value ?? ''}><FormControl><SelectTrigger className="w-full"><SelectValue placeholder="Optional" /></SelectTrigger></FormControl><SelectContent>{filteredShipments.map((s) => <SelectItem key={s.id} value={s.id}>{s.doc_no}</SelectItem>)}</SelectContent></Select><FormMessage /></FormItem>
                     )} />
                   </div>
-                  <div className="grid grid-cols-3 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <FormField control={form.control} name="subtotal" render={({ field }) => (
                       <FormItem><FormLabel>Subtotal *</FormLabel><FormControl><Input type="number" step="0.01" value={field.value} onChange={(e) => { const sub = e.target.value === '' ? 0 : Number(e.target.value); field.onChange(sub); const tax = form.getValues('tax_total'); form.setValue('total', sub + tax); form.setValue('balance_due', sub + tax) }} /></FormControl><FormMessage /></FormItem>
                     )} />
@@ -240,7 +240,7 @@ export function FinancePage() {
                       <FormItem><FormLabel>Total *</FormLabel><FormControl><Input type="number" step="0.01" value={field.value} onChange={(e) => field.onChange(e.target.value === '' ? 0 : Number(e.target.value))} /></FormControl><FormMessage /></FormItem>
                     )} />
                   </div>
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <FormField control={form.control} name="invoice_date" render={({ field }) => (
                       <FormItem><FormLabel>Invoice Date *</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem>
                     )} />
@@ -248,7 +248,7 @@ export function FinancePage() {
                       <FormItem><FormLabel>Due Date *</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem>
                     )} />
                   </div>
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <FormField control={form.control} name="currency" render={({ field }) => (
                       <FormItem><FormLabel>Currency *</FormLabel><Select onValueChange={field.onChange} value={field.value}><FormControl><SelectTrigger className="w-full"><SelectValue /></SelectTrigger></FormControl><SelectContent>{['USD', 'EUR', 'SGD', 'INR', 'AED'].map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent></Select><FormMessage /></FormItem>
                     )} />
