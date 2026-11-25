@@ -125,7 +125,7 @@ export function InquiriesPage() {
             </DialogHeader>
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 pt-2">
-                <div className="grid grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <FormField control={form.control} name="company_id" render={({ field }) => (
                     <FormItem>
                       <FormLabel>Company *</FormLabel>
@@ -154,7 +154,7 @@ export function InquiriesPage() {
                     </FormItem>
                   )} />
                 </div>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {/* Customer — real data dropdown */}
                   <FormField control={form.control} name="customer_id" render={({ field }) => (
                     <FormItem>
@@ -179,7 +179,7 @@ export function InquiriesPage() {
                     </FormItem>
                   )} />
                 </div>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <FormField control={form.control} name="contact_name" render={({ field }) => (
                     <FormItem>
                       <FormLabel>Contact Name *</FormLabel>
@@ -195,7 +195,7 @@ export function InquiriesPage() {
                     </FormItem>
                   )} />
                 </div>
-                <div className="grid grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <FormField control={form.control} name="service_type" render={({ field }) => (
                     <FormItem>
                       <FormLabel>Service *</FormLabel>
@@ -233,7 +233,7 @@ export function InquiriesPage() {
                     </FormItem>
                   )} />
                 </div>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <FormField control={form.control} name="origin_port_code" render={({ field }) => (
                     <FormItem>
                       <FormLabel>Origin Port</FormLabel>

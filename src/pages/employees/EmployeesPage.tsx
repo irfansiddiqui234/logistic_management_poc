@@ -123,7 +123,7 @@ export function EmployeesPage() {
                     <FormMessage />
                   </FormItem>
                 )} />
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <FormField control={form.control} name="branch_id" render={({ field }) => (
                     <FormItem>
                       <FormLabel>Branch *</FormLabel>
@@ -162,7 +162,7 @@ export function EmployeesPage() {
                     <FormMessage />
                   </FormItem>
                 )} />
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <FormField control={form.control} name="email" render={({ field }) => (
                     <FormItem>
                       <FormLabel>Email *</FormLabel>
@@ -178,7 +178,7 @@ export function EmployeesPage() {
                     </FormItem>
                   )} />
                 </div>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <FormField control={form.control} name="status" render={({ field }) => (
                     <FormItem>
                       <FormLabel>Status *</FormLabel>

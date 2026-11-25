@@ -151,6 +151,7 @@ describe('End-to-End Store Connectivity, Persistence & Business Logic', () => {
       },
       [
         {
+          line_no: 1,
           charge_code: 'BAS-FRT',
           description: 'Ocean Freight',
           unit: 'CONTAINER',

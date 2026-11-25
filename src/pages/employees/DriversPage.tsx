@@ -95,7 +95,7 @@ export function DriversPage() {
                     <FormMessage />
                   </FormItem>
                 )} />
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <FormField control={form.control} name="branch_id" render={({ field }) => (
                     <FormItem>
                       <FormLabel>Branch *</FormLabel>
@@ -118,7 +118,7 @@ export function DriversPage() {
                     </FormItem>
                   )} />
                 </div>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <FormField control={form.control} name="license_no" render={({ field }) => (
                     <FormItem>
                       <FormLabel>License No. *</FormLabel>

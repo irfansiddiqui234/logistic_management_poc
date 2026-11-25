@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, fireEvent } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { useAppStore } from '@/store'
 
@@ -112,5 +112,14 @@ describe('UI Pages & Cross-Module Rendering Suite', () => {
     })
     renderWithRouter(<CompanyPage />)
     expect(screen.getByText('Automated Test Freight Corp')).toBeInTheDocument()
+  })
+
+  it('displays human-readable Company and Branch names in Select triggers instead of raw IDs', () => {
+    renderWithRouter(<InquiriesPage />)
+    fireEvent.click(screen.getByText('New Inquiry'))
+    expect(screen.getByText('Apex Global Logistics Inc.')).toBeInTheDocument()
+    expect(screen.getByText('Mumbai Central Gateway (HQ)')).toBeInTheDocument()
+    expect(screen.queryByText('comp-001')).not.toBeInTheDocument()
+    expect(screen.queryByText('br-001')).not.toBeInTheDocument()
   })
 })

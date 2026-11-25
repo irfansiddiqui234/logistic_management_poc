@@ -134,7 +134,7 @@ export function ShipmentsPage() {
               <DialogHeader><DialogTitle>Register Fleet Vehicle</DialogTitle><DialogDescription>Add truck/trailer to fleet</DialogDescription></DialogHeader>
               <Form {...vehForm}>
                 <form onSubmit={vehForm.handleSubmit((d) => { addVehicle({ ...d, created_by: 'usr-001' }); toast.success('Vehicle added'); setVehOpen(false); vehForm.reset() })} className="space-y-4 pt-2">
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <FormField control={vehForm.control} name="registration_no" render={({ field }) => (
                       <FormItem><FormLabel>Registration No. *</FormLabel><FormControl><Input placeholder="MH-04-GP-8890" {...field} /></FormControl><FormMessage /></FormItem>
                     )} />
@@ -168,7 +168,7 @@ export function ShipmentsPage() {
               </DialogHeader>
               <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 pt-2">
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <FormField control={form.control} name="company_id" render={({ field }) => (
                       <FormItem><FormLabel>Company *</FormLabel><Select onValueChange={(v) => { field.onChange(v); form.setValue('branch_id', '') }} value={field.value}><FormControl><SelectTrigger className="w-full"><SelectValue placeholder="Select" /></SelectTrigger></FormControl><SelectContent>{companies.map((c) => <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>)}</SelectContent></Select><FormMessage /></FormItem>
                     )} />
@@ -176,7 +176,7 @@ export function ShipmentsPage() {
                       <FormItem><FormLabel>Branch *</FormLabel><Select onValueChange={field.onChange} value={field.value}><FormControl><SelectTrigger className="w-full"><SelectValue placeholder="Select" /></SelectTrigger></FormControl><SelectContent>{filteredBranches.map((b) => <SelectItem key={b.id} value={b.id}>{b.name}</SelectItem>)}</SelectContent></Select><FormMessage /></FormItem>
                     )} />
                   </div>
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <FormField control={form.control} name="doc_no" render={({ field }) => (
                       <FormItem><FormLabel>Shipment No. *</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
                     )} />
@@ -184,7 +184,7 @@ export function ShipmentsPage() {
                       <FormItem><FormLabel>Booking Ref. *</FormLabel><Select onValueChange={field.onChange} value={field.value}><FormControl><SelectTrigger className="w-full"><SelectValue placeholder="Select booking" /></SelectTrigger></FormControl><SelectContent>{bookings.map((bk) => <SelectItem key={bk.id} value={bk.id}>{bk.doc_no} ({bk.service_type})</SelectItem>)}</SelectContent></Select><FormMessage /></FormItem>
                     )} />
                   </div>
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <FormField control={form.control} name="mode" render={({ field }) => (
                       <FormItem><FormLabel>Transport Mode *</FormLabel><Select onValueChange={field.onChange} value={field.value}><FormControl><SelectTrigger className="w-full"><SelectValue /></SelectTrigger></FormControl><SelectContent><SelectItem value="sea">Sea (Ocean)</SelectItem><SelectItem value="air">Air Freight</SelectItem><SelectItem value="road">Road</SelectItem><SelectItem value="rail">Rail</SelectItem></SelectContent></Select><FormMessage /></FormItem>
                     )} />
@@ -192,7 +192,7 @@ export function ShipmentsPage() {
                       <FormItem><FormLabel>Status *</FormLabel><Select onValueChange={field.onChange} value={field.value}><FormControl><SelectTrigger className="w-full"><SelectValue /></SelectTrigger></FormControl><SelectContent>{['CREATED', 'PICKED_UP', 'IN_TRANSIT', 'AT_PORT', 'CUSTOMS', 'OUT_FOR_DELIVERY', 'DELIVERED', 'EXCEPTION'].map((s) => <SelectItem key={s} value={s}>{s.replace(/_/g, ' ')}</SelectItem>)}</SelectContent></Select><FormMessage /></FormItem>
                     )} />
                   </div>
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <FormField control={form.control} name="master_bl_no" render={({ field }) => (
                       <FormItem><FormLabel>Master B/L</FormLabel><FormControl><Input placeholder="MAEU982173641" {...field} /></FormControl><FormMessage /></FormItem>
                     )} />

@@ -180,7 +180,7 @@ export function QuotationsPage() {
             </DialogHeader>
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 pt-2">
-                <div className="grid grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <FormField control={form.control} name="company_id" render={({ field }) => (
                     <FormItem>
                       <FormLabel>Company *</FormLabel>
@@ -209,7 +209,7 @@ export function QuotationsPage() {
                     </FormItem>
                   )} />
                 </div>
-                <div className="grid grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <FormField control={form.control} name="inquiry_id" render={({ field }) => (
                     <FormItem>
                       <FormLabel>Source Inquiry</FormLabel>
@@ -245,7 +245,7 @@ export function QuotationsPage() {
                     </FormItem>
                   )} />
                 </div>
-                <div className="grid grid-cols-4 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
                   <FormField control={form.control} name="valid_from" render={({ field }) => (
                     <FormItem><FormLabel>Valid From *</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem>
                   )} />
@@ -270,7 +270,7 @@ export function QuotationsPage() {
                     </FormItem>
                   )} />
                 </div>
-                <div className="grid grid-cols-4 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
                   <FormField control={form.control} name="subtotal" render={({ field }) => (
                     <FormItem>
                       <FormLabel>Subtotal *</FormLabel>
@@ -318,7 +318,7 @@ export function QuotationsPage() {
                 {!editTarget && (
                   <div className="rounded-lg border border-slate-200 p-3 space-y-2 bg-slate-50/50">
                     <div className="text-xs font-semibold text-slate-700">Charge Lines ({draftLines.length})</div>
-                    <div className="grid grid-cols-4 gap-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2">
                       <Select value={lineCode} onValueChange={(v) => setLineCode(v ?? 'BAS-FRT')}>
                         <SelectTrigger className="w-full h-8 text-xs"><SelectValue /></SelectTrigger>
                         <SelectContent>{defaultChargeCodes.map((c) => <SelectItem key={c.code} value={c.code}>{c.code} — {c.description}</SelectItem>)}</SelectContent>
